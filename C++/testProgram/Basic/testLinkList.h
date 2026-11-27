@@ -171,21 +171,24 @@ void removeNodeByIndex(ListNode* head, int index)
 // 反转链表：3指针法
 void reverseLinkList(ListNode* head)
 {
+	if(head==nullptr || head->next==nullptr) return;
 	/*
 		head：专用头节点，head->next指向链表首个节点
 		prev：指向上一个被加入翻转链表的节点，也是当前反转链表的首节点
 		cur：【当前】从原链表断开并【加入反转链表】的节点
 		next：下一轮将要加入反转链表的节点
 	*/
-	ListNode *prev, *cur=head, *next=head->next;
-	while(next!=nullptr)
+	ListNode* pre = nullptr;
+	ListNode* cur = head->next;
+	ListNode* next;
+	while(cur!=nullptr)
 	{
-		// 移动至本轮操作的节点
-		cur = next;
-		next = cur->next;
 		// 从原链表断开，加入反转链表
-		cur->next = prev;
-		prev = cur;
+		next = cur->next;
+		cur->next = pre;
+		// 移动至下一轮
+		pre = cur;
+		cur = next;
 	}
-	head->next = cur;
+	head->next = pre;
 }
